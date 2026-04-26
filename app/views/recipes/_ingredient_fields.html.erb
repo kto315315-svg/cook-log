@@ -1,0 +1,9 @@
+<div class="flex gap-1.5 mb-2 items-center" data-ingredient-fields-row>
+  <%= f.hidden_field :id %>
+  <%= f.hidden_field :_destroy, value: "0" %>
+  <%= f.hidden_field :position %>
+  <%= f.text_field :name, placeholder: "材料名", class: "flex-1 min-w-0 border border-stone-200 rounded-lg px-2.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-100 focus:border-orange-400 transition-all" %>
+  <%= f.text_field :amount, placeholder: "量", class: "w-14 border border-stone-200 rounded-lg px-2 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-100 focus:border-orange-400 transition-all" %>
+  <%= f.select :unit, Ingredient::UNITS, { include_blank: "-" }, class: "w-16 border border-stone-200 rounded-lg px-1.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-100 focus:border-orange-400 transition-all", data: { action: "change->ingredient-fields#unitChange" } %>
+  <button type="button" data-action="ingredient-fields#remove" class="text-gray-300 hover:text-red-400 text-lg leading-none flex-shrink-0 transition-colors w-5 flex items-center justify-center">×</button>
+</div>

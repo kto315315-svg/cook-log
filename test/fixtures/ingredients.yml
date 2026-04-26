@@ -1,0 +1,13 @@
+chicken:
+  recipe: karaage
+  name: 鶏もも肉
+  amount: "300"
+  unit: g
+  position: 0
+
+spinach:
+  recipe: ohitashi
+  name: ほうれん草
+  amount: "1束"
+  unit:
+  position: 0

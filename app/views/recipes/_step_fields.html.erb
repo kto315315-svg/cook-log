@@ -1,0 +1,8 @@
+<div class="flex gap-2 mb-2 items-start" data-step-fields-row>
+  <%= f.hidden_field :id %>
+  <%= f.hidden_field :_destroy, value: "0" %>
+  <%= f.hidden_field :position %>
+  <span class="step-num w-6 h-6 rounded-full bg-orange-100 text-orange-500 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-2.5">•</span>
+  <%= f.text_area :body, placeholder: "手順を入力", rows: 2, class: "flex-1 border border-stone-200 rounded-lg px-2.5 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-orange-100 focus:border-orange-400 resize-none transition-all" %>
+  <button type="button" data-action="step-fields#remove" class="text-gray-300 hover:text-red-400 text-lg leading-none flex-shrink-0 mt-2 transition-colors">×</button>
+</div>

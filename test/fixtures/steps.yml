@@ -1,0 +1,9 @@
+karaage_step1:
+  recipe: karaage
+  body: 鶏肉を一口大に切る
+  position: 1
+
+karaage_step2:
+  recipe: karaage
+  body: 下味をつけて30分置く
+  position: 2

@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title><%= content_for(:title) || "Meshi-mo" %></title>
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-title" content="Meshi-mo">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="application-name" content="Meshi-mo">
+    <meta name="mobile-web-app-capable" content="yes">
+    <meta name="theme-color" content="#f97316">
+    <%= csrf_meta_tags %>
+    <%= csp_meta_tag %>
+    <%= yield :head %>
+    <link rel="manifest" href="/manifest">
+    <link rel="icon" href="/icon.png" type="image/png">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="apple-touch-icon" href="/icon.png">
+    <%= stylesheet_link_tag :app, "data-turbo-track": "reload" %>
+    <%= javascript_importmap_tags %>
+  </head>
+
+  <body class="bg-stone-50 min-h-screen <%= user_signed_in? ? 'pb-16' : '' %>">
+    <% if notice %>
+      <div class="fixed top-0 inset-x-0 z-50 flex items-center justify-center gap-2 bg-emerald-50 border-b border-emerald-100 text-emerald-800 text-sm px-4 py-3" data-turbo-temporary>
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M5 12l5 5L20 7"/></svg>
+        <%= notice %>
+      </div>
+    <% end %>
+    <% if alert %>
+      <div class="fixed top-0 inset-x-0 z-50 flex items-center justify-center gap-2 bg-red-50 border-b border-red-100 text-red-700 text-sm px-4 py-3" data-turbo-temporary>
+        <svg class="w-4 h-4 flex-shrink-0" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 8v4M12 16h.01"/></svg>
+        <%= alert %>
+      </div>
+    <% end %>
+
+    <main class="max-w-lg mx-auto px-4 pt-5">
+      <%= yield %>
+    </main>
+
+    <% if user_signed_in? %>
+      <%
+        on_recipes  = request.path == root_path || request.path.start_with?('/recipes')
+        on_favs     = request.path.start_with?('/favorites')
+        on_shopping = request.path.start_with?('/shopping_list')
+        on_account  = request.path.start_with?('/users')
+      %>
+      <nav class="fixed bottom-0 inset-x-0 bg-white border-t border-stone-100 h-14 z-40">
+        <div class="max-w-lg mx-auto h-full flex items-center justify-around px-2">
+          <%= link_to recipes_path, class: "flex flex-col items-center gap-0.5 transition-colors #{on_recipes ? 'text-orange-500' : 'text-gray-400 hover:text-gray-500'}" do %>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="<%= on_recipes ? '2.5' : '2' %>" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4" rx="1"/><rect x="3" y="10" width="18" height="4" rx="1"/><rect x="3" y="16" width="18" height="4" rx="1"/></svg>
+            <span class="text-[9px] font-medium">一覧</span>
+          <% end %>
+
+          <%= link_to favorites_path, class: "flex flex-col items-center gap-0.5 transition-colors #{on_favs ? 'text-orange-500' : 'text-gray-400 hover:text-gray-500'}" do %>
+            <svg class="w-5 h-5" fill="<%= on_favs ? 'currentColor' : 'none' %>" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M12 21s-7-4.5-9-10c-1-3 1-6 4-6 2 0 4 1.5 5 3 1-1.5 3-3 5-3 3 0 5 3 4 6-2 5.5-9 10-9 10z"/></svg>
+            <span class="text-[9px] font-medium">お気に入り</span>
+          <% end %>
+
+          <%= link_to new_recipe_path, class: "flex flex-col items-center -mt-3" do %>
+            <div class="w-12 h-12 rounded-full bg-orange-500 flex items-center justify-center shadow-lg shadow-orange-200">
+              <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>
+            </div>
+          <% end %>
+
+          <%= link_to shopping_list_path, class: "flex flex-col items-center gap-0.5 transition-colors #{on_shopping ? 'text-orange-500' : 'text-gray-400 hover:text-gray-500'}" do %>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 3h2l2.5 12h12l2-9H6"/><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/></svg>
+            <span class="text-[9px] font-medium">買い物</span>
+          <% end %>
+
+          <%= link_to edit_user_registration_path, class: "flex flex-col items-center gap-0.5 transition-colors #{on_account ? 'text-orange-500' : 'text-gray-400 hover:text-gray-500'}" do %>
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20c0-4 3.6-7 8-7s8 3 8 7"/></svg>
+            <span class="text-[9px] font-medium">アカウント</span>
+          <% end %>
+        </div>
+      </nav>
+    <% end %>
+  </body>
+</html>

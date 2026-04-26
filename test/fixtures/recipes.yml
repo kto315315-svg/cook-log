@@ -1,0 +1,34 @@
+karaage:
+  user: alice
+  name: 鶏のから揚げ
+  ease_rating: 4
+  taste_rating: 5
+  favorited: true
+
+ohitashi:
+  user: alice
+  name: ほうれん草のおひたし
+  ease_rating: 5
+  taste_rating: 3
+  favorited: false
+
+no_rating:
+  user: alice
+  name: 評価なしレシピ
+  ease_rating:
+  taste_rating:
+  favorited: false
+
+only_ease:
+  user: alice
+  name: 作りやすさのみ評価
+  ease_rating: 3
+  taste_rating:
+  favorited: false
+
+bob_recipe:
+  user: bob
+  name: ボブのレシピ
+  ease_rating: 3
+  taste_rating: 3
+  favorited: false

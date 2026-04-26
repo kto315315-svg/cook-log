@@ -1,0 +1,3 @@
+<%= turbo_stream.replace dom_id(@recipe, :favorite) do %>
+  <%= render "favorite_button", recipe: @recipe %>
+<% end %>

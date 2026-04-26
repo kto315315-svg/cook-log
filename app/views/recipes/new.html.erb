@@ -1,0 +1,8 @@
+<div class="mb-5 flex items-center gap-3">
+  <%= link_to recipes_path, class: "w-8 h-8 rounded-xl bg-white border border-stone-200 flex items-center justify-center text-gray-500 hover:text-gray-700 hover:border-stone-300 transition-all shadow-sm flex-shrink-0" do %>
+    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M15 18l-6-6 6-6"/></svg>
+  <% end %>
+  <h1 class="text-lg font-bold text-gray-900">新しい料理を登録</h1>
+</div>
+
+<%= render "form", recipe: @recipe %>
